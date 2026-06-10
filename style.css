@@ -1,0 +1,531 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM VARIABLES & FONTS
+   ========================================================================== */
+:root {
+    /* Premium Color Palette */
+    --bg-dark: #0c0c1c;         /* Midnight deep background */
+    --bg-card: #270241;         /* Slate blue card containers */
+    --text-main: #c0bcd3;       /* Crisp white for headings */
+    --text-muted: #94a3b8;      /* Soft gray for descriptions */
+    
+    /* Interactive Accent Gradients */
+    --primary: #38bdf8;         /* Electric Cyan */
+    --secondary: #2b0424;       /* Indigo Glow */
+    --accent: #a78bfa;          /* Cyber Purple */
+    
+    /* Typography Engine */
+    --font-headings: 'Georgia', serif;          /* Clean, classic serif for titles */
+    --font-body: 'Times New Roman', cursive, sans-serif;
+    
+    /* Smooth Animations Global Rule */
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE RULES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color:#7838f8;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Global Section Spacing */
+.section {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* The cool under-line glow effect below section titles */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    border-radius: 2px;
+}
+/* ==========================================================================
+   6. CONTACT FORM BUTTON STYLES (GRADIENT INTEGRATION)
+   ========================================================================== */
+
+.btn-submit {
+    /* 1. APPLY THE SAME DIAGONAL GRADIENT */
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #000000; /* Crisp dark text so the white letters don't clash with cyan */
+    border: none;   /* Removes the default flat button border outline */
+    width: 100%;    /* Stretches the button beautifully to match the input width */
+    font-family: var(--font-global);
+}
+
+/* Micro-Interaction: Give it the same lifting & neon glow effect */
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35); /* Projects soft cyan light behind it */
+    cursor: pointer;
+}
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ==========================================================================
+   3. FIXED INTERACTIVE NAVBAR (FROSTED GLASS EFFECT)
+   ========================================================================== */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(213, 159, 232, 0.16); 
+    backdrop-filter: blur(12px); /* Frosted glass look */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(7, 7, 7, 0.79);
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+/* Triggers automatically via JavaScript when the user scrolls down */
+.nav.nav-scrolled {
+    background-color: rgba(12, 12, 28, 0.95); /* Deep midnight background opacity */
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2); /* Glowing cyan baseline border */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7); /* Deep drop shadow for depth layer separation */
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.nav-brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+/* Interactive Text Links */
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    position: relative;
+    padding: 0.5rem 0;
+    transition: var(--transition-smooth);
+}
+
+/* Micro-Interaction: Growing baseline underline on hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+.nav-links a:hover::after {
+    width: 100%; /* Expands across link dynamically */
+}
+
+/* ==========================================================================
+   4. HERO HEADER (TYPOGRAPHY ENGAGEMENT)
+   ========================================================================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    
+    background: linear-gradient(to right, #f1072a , #07e1f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+.hero-tagline {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.hero-description {
+    max-width: 650px;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* INTERACTIVE BUTTONS ENGINE */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #000;
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px); /* Subtle physical jump up */
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35); /* Amplified glowing shadow */
+}
+
+.btn-secondary {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+
+/* ==========================================================================
+   4b. HERO BUTTONS CONTINUED
+   ========================================================================== */
+.btn-secondary {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    background-color: rgba(56, 189, 248, 0.05);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   5. FEATURED PROJECTS GRID (MULTI-COLUMN ENGINE)
+   ========================================================================== */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--bg-card); /* Inherits your deep wine color #2e132c */
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 
+                0 0 30px rgba(56, 189, 248, 0.05);
+}
+
+.project-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.project-item-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover .project-item-title {
+    color: var(--primary);
+}
+
+.project-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.project-link-btn {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover .project-link-btn {
+    color: var(--secondary);
+    gap: 0.5rem;
+}
+
+/* ==========================================================================
+   7. TECHNICAL SKILLS SECTION (PROGRESS METRICS)
+   ========================================================================== */
+.skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 4rem;
+}
+
+.skills-category-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1.75rem;
+}
+
+.skill-item {
+    margin-bottom: 1.5rem;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.skill-bar-bg {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    border-radius: 4px;
+    width: 0;
+}
+
+/* Target individual progress track width metrics dynamically */
+.skill-item:nth-child(2) .skill-progress { width: 90%; }
+.skill-item:nth-child(3) .skill-progress { width: 85%; }
+.skill-item:nth-child(4) .skill-progress { width: 95%; }
+.skill-item:nth-child(5) .skill-progress { width: 80%; }
+
+/* ==========================================================================
+   8. CONTACT FORM FIELDS & INPUT GLOWS
+   ========================================================================== */
+.contact-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: var(--bg-card); /* Perfectly matches project cards */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-family: var(--font-global);
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+    background-color: rgba(46, 19, 44, 0.4); /* Custom tint blend on active click */
+}
+
+/* ==========================================================================
+   9. FOOTER DECORATION
+   ========================================================================== */
+.footer {
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* ==========================================================================
+   1b. LIGHT MODE SPECIFIC PALETTE OVERRIDES
+   ========================================================================== */
+body.light-mode {
+    --bg-dark: #f8fafc;         /* Clean, crisp off-white background */
+    --bg-card: #ffffff;         /* Pure white structural card containers */
+    --text-main: #0f172a;       /* Slate dark gray for headings and bold text */
+    --text-muted: #64748b;      /* Muted gray for body descriptions */
+    
+    /* Tweaking the nav accent for better readability on light screens */
+    --accent: #6d28d9;          /* Deep rich purple link alternative */
+}
+
+/* Make sure the navbar background adapts elegantly when scrolled in light mode */
+body.light-mode .nav.nav-scrolled {
+    background-color: rgba(248, 250, 252, 0.95);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+}
+
+/* Adjust contact fields for crisp writing contrast */
+body.light-mode .form-group input,
+body.light-mode .form-group textarea {
+    border: 1px solid #cbd5e1;
+}
+body.light-mode .form-group input:focus,
+body.light-mode .form-group textarea:focus {
+    background-color: #ffffff;
+}
+h1, h2, h3, .nav-brand, .section-title {
+    font-family: var(--font-headings);
+}
+input, textarea, button, .btn {
+    font-family: var(--font-body);
+}
+.skill-toggle-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+    margin-bottom: 0;
+}
+
+.skill-toggle-box:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+}
+
+.toggle-arrow {
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+    color: var(--primary);
+}
+
+.skill-toggle-box.open .toggle-arrow {
+    transform: rotate(180deg);
+}
+
+.skill-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 0.5rem;
+}
+
+.skill-content.open {
+    max-height: 500px;
+    padding: 1.25rem 0.5rem;
+}

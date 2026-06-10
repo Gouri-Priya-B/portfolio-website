@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Your Name">
+    <title>Your Name | Developer Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <nav class="nav" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <span class="nav-brand">Gouri Priya B</span>
+            
+            <ul class="nav-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <button class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                </li>
+            </ul>
+        </div>
+   </nav>  
+   <header class="hero">
+        <div class="container hero-inner">
+            <p class="hero-subtitle">Hi, my name is</p>
+            <h1 class="hero-title">Gouri Priya B.</h1>
+            <h2 class="hero-tagline">I build smart, automated systems.</h2>
+            <p class="hero-description">
+                I am an electronics and instrumentation engineering student passionate about combining hardware precision with full-stack web development to solve real-world problems.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                
+                <div class="project-grid">
+                    
+                    <article class="project-card">
+                        <div class="project-content">
+                            <span class="project-tag">Full-Stack Web</span>
+                            <h3 class="project-item-title">Savour — Smart Restaurant Management System</h3>
+                            <p class="project-description">
+                                Savour is a smart restaurant management website built with HTML, CSS, and JavaScript. It has two parts: a customer-facing site (browse menu, filter by allergies, order via dine-in/parcel/delivery, cart, billing, payment, and call-waiter) and a separate password-protected owner dashboard (manage menu items, offers, availability, and waiter calls) — all synced in real time using localStorage..
+                            </p>
+                            <div class="project-links">
+                                <a href="#" class="project-link-btn">Code Repository &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-content">
+                            <span class="project-tag">Robotics / Hardware</span>
+                            <h3 class="project-item-title">Automated Maze-Solver Robot</h3>
+                            <p class="project-description">
+                                An autonomous robotics project integrating Arduino microcontrollers, precise motor drivers, and sensor arrays designed to navigate complex maze configurations.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" class="project-link-btn">View Code &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-content">
+                            <span class="project-tag">Embedded Systems</span>
+                            <h3 class="project-item-title">Air Quality Monitor</h3>
+                            <p class="project-description">
+                               This project uses an Arduino Uno and an MQ2 gas sensor to monitor the presence of smoke and harmful gases in the environment. The sensor continuously measures gas concentration and sends the data to the Arduino for processing. The readings are displayed in real time, and a buzzer can be activated when gas levels exceed a safe limit, providing an early warning system for improved safety and air quality monito
+                            </p>
+                            <div class="project-links">
+                                <a href="#" class="project-link-btn">Circuit Schematics &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <section id="skills" class="section">
+            <div class="container">
+                <h3 class="section-title"><b>Technical Skills</b></h3>
+                
+               <div class="skills-wrapper">
+
+    <div class="skills-category">
+        <div class="skill-toggle-box" data-target="skills-hardware">
+            <span>Hardware &amp; Embedded Systems</span>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="skill-content" id="skills-hardware">
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span>Microcontrollers (Arduino)</span>
+                    <span>20%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 20%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="skills-category">
+        <div class="skill-toggle-box" data-target="skills-software">
+            <span>Software &amp; Web Development</span>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="skill-content" id="skills-software">
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span>HTML5 &amp; CSS3 (UI/UX)</span>
+                    <span>75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span>C &amp; Python</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+            </div>
+        </section>
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+
+            
+           <p> <a href="https://github.com/your-username" target="_blank" rel="noopener" class="contact-card">
+                <span>GitHub</span>
+            </a></p>
+
+           <p> <a href="https://www.linkedin.com/in/gouri-priya-b-/" target="_blank" rel="noopener" class="contact-card">
+                <span>LinkedIn</span>
+            </a></p>
+
+        </div>
+    
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="contact-subtitle">Have a project in mind or want to collaborate? Drop a message!</p>
+                
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="id-name" name="name" placeholder="Your Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">Send Message &rarr;</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Gouri Priya B. All rights reserved.</p>
+            <p>Built with precision &amp; code.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
