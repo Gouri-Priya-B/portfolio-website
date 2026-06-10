@@ -529,3 +529,51 @@ input, textarea, button, .btn {
     max-height: 500px;
     padding: 1.25rem 0.5rem;
 }
+/* Blog Section Layout via CSS Grid */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.blog-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card h3 {
+    font-family: 'Georgia', serif;
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #1e293b;
+}
+
+.blog-date {
+    font-size: 0.85em;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.blog-card p {
+    font-family: 'Comic Sans MS', sans-serif;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+.read-more {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: auto; /* Pushes link to the bottom */
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
